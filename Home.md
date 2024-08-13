@@ -4,7 +4,7 @@
 
 ## What has in the library?
 
-- [Methods](#)
+- [Methods](https://github.com/luizfernandolj/mlquantify/wiki/Methods)
 ...
 
 
