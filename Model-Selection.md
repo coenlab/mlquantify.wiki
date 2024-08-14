@@ -4,6 +4,7 @@ As a supervised machine learning task, quantification methods rely heavily on se
 
 If we want a good quantification performance, we can improve the hyperparameters of the classifier, but we cannot evaluate the hyperparameters looking at the classification evaluation, mainly because we want a good aproximation of the class distribution, and in this case, we need to evaluate the models using quantification measurements.
 A specift strategy for model selection has been discussed in the paper [Moreo, Alejandro, and Fabrizio Sebastiani. Re-Assessing the "Classify and Count" Quantification Method. ECIR 2021: Advances in Information Retrieval pp 75–91](https://link.springer.com/chapter/10.1007/978-3-030-72240-1_6). A specift strategy for quantification that looks at the quantification-oriented loss.
+
 To use the GridSearch for quantification, you can use the ``GridSearchQ``, and for a given error metric, from ``mq.evaluation.measures``, selects the hyperparameter that minimizes this quantification-oriented loss using a given Protocol (e.g. APP, NPP).
 Down below are the code for making grid_search in mlquantify:
 
