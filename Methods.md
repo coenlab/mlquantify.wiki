@@ -1,6 +1,3 @@
-# Methods
-
-
 Quantification methods can be divided into two main groups: Aggregative and Non-Aggregative. Aggregative methods are methods distinguished by performing quantification through the aggregation of individual classification results. And Non-Aggregative methods are methods that does not depending on classification results for the quantification task.
 There is also a third group, the Meta methods, these methods are based on using other quantification methods for generating results.
 
@@ -33,7 +30,7 @@ def _fit_method(self, X_train, y_train): ...
 def _predict_method(self, X_test) -> dict: ...
 ```
 
-##### And why is that?
+And why is that?
 
 Because the base class, such as ``Aggregative``, ``Non-Aggregative`` or even ``Meta`` are responsible for generating the utilities for the methods that belongs to the base or handling multiclass and binary problems, for easy usage.
 Implementing the _fit_method and _predict_method makes solid implementation pattern, since the class of the new method, only needs to care for the method's code.
@@ -43,31 +40,32 @@ ___
 
 Here it is a list of all the methods implemented in mlquantify:
 
-##### Aggregative:
+#### Aggregative:
 
 Aggregative methods are methods that aggregate the predictions of a classifier to generate the quantification result.
 
 | Method | Abreviation | Reference | Multiclass |
 |---|---|---|---| 
-| **Classify & Count** | CC | -- | Yes |
-| **Expectation Maximisation Quantifier** | EMQ | -- | Yes |
-| **Friedman Method**| FM | -- | Yes |
-| **Generalized Probabilistic Adjusted Count** | GPAC | -- | Yes |
-| **Probabilistic Classify and Count** | PCC | -- | Yes |
-| **Nearest-Neighbor based Quantification** | PWK | -- | Yes |
-| **Adjusted Classify and Count or Adjusted Count** | ACC | -- | No |
-| **Threshold MAX** | MAX | -- | No |
-| **Median Sweep** | MS | -- | No |
-| **Median Sweep 2** | MS2 | -- | No |
-| **Probabilistic Adjusted Classify and Count** | PACC | -- | No |
-| **Threshold 50** | T50 | -- | No |
-| **Threshold X** | X | -- | No |
-| **Distribution y-Similarity** | DyS | -- | No |
-| **Synthetic Distribution y-Similarity** | DySsyn | -- | No |
-| **Hellinger Distance Minimization** | HDy | -- | No |
+| **Classify & Count** | CC | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | Yes |
+| **Expectation Maximisation Quantifier** | EMQ | [Saerens](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiuroPjuvOHAxVvILkGHR9vJJkQFnoECBYQAQ&url=https%3A%2F%2Fdipot.ulb.ac.be%2Fdspace%2Fbitstream%2F2013%2F68391%2F1%2FDecaestecker_NeuralComp02.pdf&usg=AOvVaw2bRZfg3e8KIPcVbwuSZ2Ty&opi=89978449) | Yes |
+| **Friedman Method**| FM | [Friedman](https://jerryfriedman.su.domains/talks/qc.pdf) | Yes |
+| **Generalized Adjust Count** | GAC | [Firat](https://arxiv.org/abs/1606.00868) | Yes |
+| **Generalized Probabilistic Adjusted Count** | GPAC | [Firat](https://arxiv.org/abs/1606.00868) | Yes |
+| **Probabilistic Classify and Count** | PCC | [Bella](https://ieeexplore.ieee.org/abstract/document/5694031) | Yes |
+| **Nearest-Neighbor based Quantification** | PWK | [Barranquero](https://www.sciencedirect.com/science/article/pii/S0031320312003391?casa_token=YUdybEKGhhAAAAAA:HMhq6SBW_-c2FvOZtUE4qB0FRWbp_XnxjtkCBfQZU0aKO325EFP48uLLwfLWBzoSY9T6zdP0kSDk) | Yes |
+| **Adjusted Classify and Count or Adjusted Count** | ACC | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
+| **Threshold MAX** | MAX | [Forman](https://link.springer.com/chapter/10.1007/11564096_55) | No |
+| **Median Sweep** | MS | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
+| **Median Sweep 2** | MS2 | [Forman](#) | No |
+| **Probabilistic Adjusted Classify and Count** | PACC | [Bella](https://ieeexplore.ieee.org/abstract/document/5694031) | No |
+| **Threshold 50** | T50 | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
+| **Threshold X** | X | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
+| **Distribution y-Similarity** | DyS | [Maletzke](https://ojs.aaai.org/index.php/AAAI/article/view/4376) | No |
+| **Synthetic Distribution y-Similarity** | DySsyn | [Maletzke](https://ieeexplore.ieee.org/abstract/document/9679104) | No |
+| **Hellinger Distance Minimization** | HDy | [González-Castro](https://www.sciencedirect.com/science/article/pii/S0020025512004069?casa_token=W6UksOigmp4AAAAA:ap8FK5mtpAzG-s8k2ygfRVgdIBYDGWjEi70ueJ546coP9F-VNaCKE5W_gsAv0bWQiwzt2QoAuLjP) | No |
 | **Sample Mean Matching** | SMM | -- | No |
 | **Sample Ordinal Distance** | SORD | -- | No |
-|---|---|---| 
+|---|---|---|---|
 
 
 #### Meta:
@@ -76,7 +74,7 @@ Meta methods are methods that are not a specift algorithm, but uses several of t
 
 | Method | Abreviation | Reference | Multiclass |
 |---|---|---|---|
-| Ensemble | -- | -- | -- |
+| **Ensemble** | -- | [Pérez-Gállegzo](https://www.sciencedirect.com/science/article/pii/S1566253516300628?casa_token=XblH-3kwhf4AAAAA:oxNRiCdHZQQa1C8BCJM5PBnFrd26p8-9SSBdm8Luf1Dm35w88w0NdpvoCf1RxBBqtshjyAhNpsDd) and [Pérez-Gállegzo](https://www.sciencedirect.com/science/article/pii/S1566253517303652?casa_token=jWmc592j5uMAAAAA:2YNeZGAGD0NJEMkcO-YBr7Ak-Ik7njLEcG8SKdowLdpbJ0mwPjYKKiqvQ-C3qICG8yU0m4xUZ3Yv) | -- |
 |---|---|---|---|
 
 #### Non-Aggregative:
@@ -85,9 +83,10 @@ Non Aggregative methods are methods that does not rely on classifies predictions
 
 | Method | Abreviation | Reference | Multiclass |
 |---|---|---|---|
-| Hellinger Distance Minimization | HDx | -- | Yes |
+| **Hellinger Distance Minimization** | HDx | [González-Castro](https://www.sciencedirect.com/science/article/pii/S0020025512004069?casa_token=W6UksOigmp4AAAAA:ap8FK5mtpAzG-s8k2ygfRVgdIBYDGWjEi70ueJ546coP9F-VNaCKE5W_gsAv0bWQiwzt2QoAuLjP) | Yes |
 |---|---|---|---|
 
+___
 
 ## Basic Usage:
 
@@ -103,6 +102,8 @@ from mlquantify.methods.meta import * # Methods here
 ```
 
 And if you struggle with the name of the methods to import, just look at the abbreviation in the tables above.
+
+___
 
 For the **aggregative** methods, the usage is:
 
@@ -122,6 +123,7 @@ model.fit(X_train, y_train, learner_fitted=False, cv_folds=10)
 predictions = model.predict(X_test)
 ```
 
+___
 
 For the **non-aggregative** methods, you can implement like this:
 ```python
@@ -138,6 +140,8 @@ model.fit(X_train, y_train)
 
 predictions = model.predict(X_test)
 ```
+
+___
 
 And for the **Meta** methods, just do as following:
 ```python
@@ -161,10 +165,7 @@ ensemble = Ensemble(quantifier=model,
 predictions = ensemble.predict(X_test)
 ```
 
+___
 
-
-
-## References
-...
 
 
