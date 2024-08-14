@@ -4,7 +4,10 @@
 
 ## What has in the library?
 
-- [Methods](https://github.com/luizfernandolj/mlquantify/wiki/Methods)
-...
+#### - [Methods](https://github.com/luizfernandolj/mlquantify/wiki/Methods)
+#### - [Model Selection](https://github.com/luizfernandolj/mlquantify/wiki/Model-Selection)
+#### - [Evaluation](https://github.com/luizfernandolj/mlquantify/wiki/Evaluation)
+#### - [Plotting](https://github.com/luizfernandolj/mlquantify/wiki/Plotting)
+
 
 
