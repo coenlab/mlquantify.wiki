@@ -73,3 +73,45 @@ The protocol lineplot is a lineplot that is usually for the same purpose that th
 
 ## Image
 
+
+___
+
+### Class Distribution Plot
+
+The last plot avaliable in mlquantify is the cass distribultion plot, that is used to see the class distribution of a given value, in this case we use classification scores, but it can be anything you want.
+
+The usage is simple, just do as follows:
+
+```python
+
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+
+features, target = load_breast_cancer(return_X_y=True)
+
+X_train, X_test, y_train, y_test = train_test_split(features, target, test_size=0.3)
+
+model = Random_ForestClassifier()
+model.fit(X_train, y_train)
+
+proba = model.predict_proba(X_test)
+
+# Separating the scores for each class
+scores_class = [scores[:, i] for i in range(scores.shape[1])]
+
+mq.plots.class_distribution_plot(values=scores_class,
+                                 labels=y_test,
+                                 bins=30, # Default
+                                 title="Scores Distribution",
+                                 legend=True,
+                                 save_path="dist.pdf")
+
+
+```
+
+
+And the results would be
+
+
+## IMAGE
