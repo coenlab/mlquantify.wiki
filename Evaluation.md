@@ -71,6 +71,7 @@ Evaluating quantification algorithms is thus challenging, due to the fact that t
 
 On this library, we implemented just the APP protocol, just because the NPP is just natural colected samples. But in the future we think of implementing this protocol.
 
+___
 
 #### Usage of APP
 
@@ -122,6 +123,7 @@ And the output would be:
 898        EMQ  [1.0, 0.0]     [0.9766599232563423, 0.02334007674365774]         100  2.320438e-02  5.384432e-04
 899        DyS  [1.0, 0.0]    [0.9836175593471922, 0.016382440652807813]         100  1.628719e-02  2.652727e-04
 ```
+___
 
 If you want to save the table for later use, you can save and reopen it as follows:
 
@@ -146,7 +148,7 @@ table = mq.utils.round_protocol_df(table, 4)
 print("Data types after conversion ->", type(table["PRED_PREVS"][0]))
 ```
 
-
+___
 
 
 
