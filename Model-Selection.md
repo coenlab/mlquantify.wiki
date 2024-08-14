@@ -7,6 +7,8 @@ A specift strategy for model selection has been discussed in the paper [Moreo, A
 To use the GridSearch for quantification, you can use the ``GridSearchQ``, and for a given error metric, from ``mq.evaluation.measures``, selects the hyperparameter that minimizes this quantification-oriented loss using a given Protocol (e.g. APP, NPP).
 Down below are the code for making grid_search in mlquantify:
 
+___
+
 ```python
 
 import mlquantify as mq
@@ -112,4 +114,4 @@ Evaluating combination: 100%|█████████████████
 
 ```
 
-
+___
