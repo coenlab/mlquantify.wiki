@@ -67,6 +67,89 @@ print(f"Error for measure kld -> {error_kld}")
 ## Protocols
 
 
+Evaluating quantification algorithms is thus challenging, due to the fact that the availability of labelled data for testing purposes is not unlimited. There are two main experimental protocols that have been taken in order to deal with this problem; we will here call them the _Natural-Prevalence Protocol (NPP)_ and the _Artificial-Prevalence Protocol (APP)_.
+
+On this library, we implemented just the APP protocol, just because the NPP is just natural colected samples. But in the future we think of implementing this protocol.
+
+
+#### Usage of APP
+
+
+The basic usage of this protocol is the following:
+
+```python
+
+import mlquantify as mq
+from mlquantify.evaluation.protocol import APP
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+
+# Loading dataset from sklearn
+features, target = load_breast_cancer(return_X_y=True)
+
+#Splitting into train and test
+X_train, X_test, y_train, y_test = train_test_split(features, target, test_size=0.3)
+
+app = APP(models=["CC", "EMQ", "DyS"],
+          batch_size=[10, 50, 100],
+          learner=RandomForestClassifier(),
+          n_prevs=100, # Default
+          n_jobs=-1,
+          return_type="table",
+          measures=["ae", "se"],
+          verbose=True)
+
+app.fit(X_train, y_train)
+
+table = app.predict(X_test, y_test)
+
+print(table)
+```
+
+And the output would be:
+```bash
+    QUANTIFIER  REAL_PREVS                                    PRED_PREVS  BATCH_SIZE            ae            se
+0           CC  [0.0, 1.0]                                    [0.1, 0.9]          10  9.941860e-02  9.884059e-03
+1          EMQ  [0.0, 1.0]   [2.177212591769582e-08, 0.9999999782278741]          10  2.164554e-08  4.685296e-16
+2          DyS  [0.0, 1.0]    [0.015920775171128332, 0.9840792248288717]          10  1.582821e-02  2.505323e-04
+3           CC  [0.0, 1.0]                                  [0.08, 0.92]          50  7.953488e-02  6.325798e-03
+4          EMQ  [0.0, 1.0]   [2.990595811260759e-16, 0.9999999999999997]          50  3.707971e-16  1.428622e-31
+..         ...         ...                                           ...         ...           ...           ...
+895        EMQ  [1.0, 0.0]      [0.924839131098334, 0.07516086890166596]          50  7.472389e-02  5.583659e-03
+896        DyS  [1.0, 0.0]  [0.9999554476059523, 4.4552394047661854e-05]          50  4.429337e-05  1.961902e-09
+897         CC  [1.0, 0.0]                                  [0.98, 0.02]         100  1.988372e-02  3.953624e-04
+898        EMQ  [1.0, 0.0]     [0.9766599232563423, 0.02334007674365774]         100  2.320438e-02  5.384432e-04
+899        DyS  [1.0, 0.0]    [0.9836175593471922, 0.016382440652807813]         100  1.628719e-02  2.652727e-04
+```
+
+If you want to save the table for later use, you can save and reopen it as follows:
+
+```python
+import pandas as pd
+
+# Save the table in csv format
+table.to_csv("path_of_table.csv", index=False)
+
+table = pd.read_csv("path_of_table.csv")
+
+print("Data types before conversion ->", type(table["PRED_PREVS"][0]))
+
+# Use the convert_col_to_array to convert
+# the coluns with lists, because of when the pandas
+# read the table, it converts automatically into strings
+table = mq.utils.convert_columns_to_arrays(table)
+
+#round the coluns with lists and all the others
+table = mq.utils.round_protocol_df(table, 4)
+
+print("Data types after conversion ->", type(table["PRED_PREVS"][0]))
+```
+
+
+
+
+
 
 
 
