@@ -69,7 +69,7 @@ print(f"Error for measure kld -> {error_kld}")
 
 Evaluating quantification algorithms is thus challenging, due to the fact that the availability of labelled data for testing purposes is not unlimited. There are two main experimental protocols that have been taken in order to deal with this problem; we will here call them the _Natural-Prevalence Protocol (NPP)_ and the _Artificial-Prevalence Protocol (APP)_.
 
-On this library, we implemented just the APP protocol, just because the NPP is just natural colected samples. But in the future we think of implementing this protocol.
+On this library, we implemented just the APP protocol, since the NPP is just natural colected samples. But in the future we think of implementing this protocol.
 
 ___
 
