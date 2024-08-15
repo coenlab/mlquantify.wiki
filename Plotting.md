@@ -62,7 +62,7 @@ mq.plots.protocol_boxplot(table_protocol=table,
 The order parameter is used to show a boxplot with the methods ranked by mean, or just the way it is.
 
 
-![Boxplot](https://torrentbrasil.net/adobe-lightroom-classic-2023-portugues-pt-br/)
+![Boxplot](https://github.com/luizfernandolj/mlquantify/blob/master/assets/box.pdf)
 
 
 
