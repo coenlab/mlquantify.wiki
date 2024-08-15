@@ -38,6 +38,8 @@ Implementing the _fit_method and _predict_method makes solid implementation patt
 ___
 
 
+## Base Quantification Methods
+
 Here it is a list of all the methods implemented in mlquantify:
 
 #### Aggregative:
