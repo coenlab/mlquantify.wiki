@@ -30,6 +30,8 @@ For utilizing the plots, just see the usage below of each one of the plots for p
 
 ___
 
+### Protocol Boxplot
+
 The protocol boxplot is a boxplot for plotting usually the methods in the protocol by a error measure given:
 
 
