@@ -25,25 +25,10 @@ import pandas as pd
 table = pd.read_csv("path_to_table.csv")
 table = mq.utils.convert_columns_to_arrays(table)
 table = mq.utils.round_protocol_df(table, 5)
-
-
-
-
-mq.plots.protocol_lineplot(table_protocol=table,
-                           x="ALPHA",
-                           y="se", # you first need to run the app with the measure 'se'
-                           methods=["EMQ", "DyS"],
-                           title="Absolute error of methods",
-                           legend=True, # Default
-                           save_path="line.pdf",
-                           group_by="mean", # Default
-                           pos_alpha=1) # Default
 ```
+For utilizing the plots, just see the usage below of each one of the plots for protocol and more.
 
-In the case of the line plot, we have a parameter called pos_alpha. Although the table doesn't include an 'ALPHA' column, pos_alpha is used to determine which position in the prevalence arrays should be used for plotting. For binary datasets, the default value is set to 1, indicating the positive class, but this can be adjusted as needed.
-
-
-![box](https://github.com/luizfernandolj/mlquantify/blob/master/assets/box.png)
+___
 
 The protocol boxplot is a boxplot for plotting usually the methods in the protocol by a error measure given:
 
@@ -62,7 +47,7 @@ mq.plots.protocol_boxplot(table_protocol=table,
 The order parameter is used to show a boxplot with the methods ranked by mean, or just the way it is.
 
 
-![Boxplot](assets/box.pdf)
+![box](https://github.com/luizfernandolj/mlquantify/blob/master/assets/box.png)
 
 
 
@@ -70,9 +55,9 @@ The order parameter is used to show a boxplot with the methods ranked by mean, o
 ### Protocol Lineplot
 
 The protocol lineplot is a lineplot that is usually for the same purpose that the protocol boxplot, but in this case, we want to see how a error measure goes for each method along a y axis, until now we have the ``BATCH_SIZE ``and the ``ALPHA`` (with the pos_alpha indicated or not).`
+In the case of the line plot, we have a parameter called pos_alpha. Although the table doesn't include an 'ALPHA' column, pos_alpha is used to determine which position in the prevalence arrays should be used for plotting. For binary datasets, the default value is set to 1, indicating the positive class, but this can be adjusted as needed.
 
-## Image
-
+![line](https://github.com/luizfernandolj/mlquantify/blob/master/assets/line.png)
 
 ___
 
@@ -114,4 +99,4 @@ mq.plots.class_distribution_plot(values=scores_class,
 And the results would be
 
 
-## IMAGE
+![dist](https://github.com/luizfernandolj/mlquantify/blob/master/assets/dist.png)
