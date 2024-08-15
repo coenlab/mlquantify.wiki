@@ -168,4 +168,23 @@ predictions = ensemble.predict(X_test)
 ___
 
 
+## Saving and Loading Methods
+
+You can save and load methods already fitted by using the ``.save_quantifier()`` on the method instance, and loading them by using the ``mq.utils.load_quantifier()``, see the example below.
+
+```python
+
+import mlquantify as mq
+from sklearn.ensemble import RandomForestClassifier
+
+model = mq.methods.FM(RandomForestClassifier())
+
+# You don't need to specify the path to save,
+# defaut is 'CLASS_METHOD_NAME.joblib'
+model.save_quantifier("")
+
+model_open = mq.utils.load_quantifier("FM.joblib")
+
+```
+
 
