@@ -43,7 +43,7 @@ mq.plots.protocol_lineplot(table_protocol=table,
 In the case of the line plot, we have a parameter called pos_alpha. Although the table doesn't include an 'ALPHA' column, pos_alpha is used to determine which position in the prevalence arrays should be used for plotting. For binary datasets, the default value is set to 1, indicating the positive class, but this can be adjusted as needed.
 
 
-### Protocol Boxplot
+![box](https://github.com/luizfernandolj/mlquantify/blob/master/assets/box.png)
 
 The protocol boxplot is a boxplot for plotting usually the methods in the protocol by a error measure given:
 
