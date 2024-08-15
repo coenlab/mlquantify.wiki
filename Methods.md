@@ -159,10 +159,12 @@ X_train, X_test, y_train, y_test = train_test_split(features, target, test_size=
 model = FM(RandomForestClassifier())
 ensemble = Ensemble(quantifier=model,
                     size=50,
-                    selecion_metric='ptr',
+                    selection_metric='ptr',
                     return_type='median',
                     n_jobs=-1,
                     verbose=True)
+
+ensemble.fit(X_train, y_train)
 
 predictions = ensemble.predict(X_test)
 ```
