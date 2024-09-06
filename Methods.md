@@ -66,7 +66,7 @@ Aggregative methods are methods that aggregate the predictions of a classifier t
 | **Synthetic Distribution y-Similarity** | DySsyn | [Maletzke](https://ieeexplore.ieee.org/abstract/document/9679104) | No |
 | **Hellinger Distance Minimization** | HDy | [González-Castro](https://www.sciencedirect.com/science/article/pii/S0020025512004069?casa_token=W6UksOigmp4AAAAA:ap8FK5mtpAzG-s8k2ygfRVgdIBYDGWjEi70ueJ546coP9F-VNaCKE5W_gsAv0bWQiwzt2QoAuLjP) | No |
 | **Sample Mean Matching** | SMM | [Hassan](https://ieeexplore.ieee.org/document/9260028) | No |
-| **Sample Ordinal Distance** | SORD | -- | No |
+| **Sample Ordinal Distance** | SORD | [Maletzke](https://ojs.aaai.org/index.php/AAAI/article/view/4376) | No |
 |---|---|---|---|
 
 
