@@ -58,7 +58,7 @@ Aggregative methods are methods that aggregate the predictions of a classifier t
 | **Adjusted Classify and Count or Adjusted Count** | ACC | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
 | **Threshold MAX** | MAX | [Forman](https://link.springer.com/chapter/10.1007/11564096_55) | No |
 | **Median Sweep** | MS | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
-| **Median Sweep 2** | MS2 | [Forman](#) | No |
+| **Median Sweep 2** | MS2 | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
 | **Probabilistic Adjusted Classify and Count** | PACC | [Bella](https://ieeexplore.ieee.org/abstract/document/5694031) | No |
 | **Threshold 50** | T50 | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
 | **Threshold X** | X | [Forman](https://link.springer.com/article/10.1007/s10618-008-0097-y) | No |
